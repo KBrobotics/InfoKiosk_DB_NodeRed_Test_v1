@@ -1,10 +1,10 @@
-
 version: '3.8'
 
 services:
-  # Aplikacja Frontendowa
+  # Frontend: Portainer zbuduje go lokalnie na Twoim ARM/v8
   infopoint-ui:
     build: .
+    image: infopoint-ui:latest
     container_name: infopoint_ui
     restart: always
     ports:
@@ -12,7 +12,7 @@ services:
     networks:
       - kiosk-net
 
-  # Brama API i Logika (Node-RED)
+  # Node-RED: Oficjalny obraz wspiera linux/arm64
   nodered:
     image: nodered/node-red:latest
     container_name: infopoint_nodered
@@ -26,9 +26,9 @@ services:
     environment:
       - TZ=Europe/Warsaw
 
-  # Baza Danych (MariaDB)
+  # MariaDB: Wersja 10.11 to stabilny obraz LTS ze świetnym wsparciem ARM
   mariadb:
-    image: mariadb:latest
+    image: mariadb:10.11
     container_name: infopoint_db
     restart: always
     ports:
