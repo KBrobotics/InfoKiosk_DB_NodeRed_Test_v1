@@ -1,0 +1,52 @@
+
+version: '3.8'
+
+services:
+  # Aplikacja Frontendowa
+  infopoint-ui:
+    build: .
+    container_name: infopoint_ui
+    restart: always
+    ports:
+      - "8081:80"
+    networks:
+      - kiosk-net
+
+  # Brama API i Logika (Node-RED)
+  nodered:
+    image: nodered/node-red:latest
+    container_name: infopoint_nodered
+    restart: always
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    networks:
+      - kiosk-net
+    environment:
+      - TZ=Europe/Warsaw
+
+  # Baza Danych (MariaDB)
+  mariadb:
+    image: mariadb:latest
+    container_name: infopoint_db
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password
+      MARIADB_DATABASE: InfoPoint
+      MARIADB_USER: kiosk_user
+      MARIADB_PASSWORD: kiosk_password
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - kiosk-net
+
+networks:
+  kiosk-net:
+    driver: bridge
+
+volumes:
+  nodered_data:
+  mariadb_data:
